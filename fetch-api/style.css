@@ -1,0 +1,198 @@
+/* Background with gradient animation */
+body {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  padding: 24px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #a1c4fd, #c2e9fb);
+  background-size: 400% 400%;
+  animation: gradientBG 10s ease infinite;
+  color: #072038;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+header {
+  width: 100%;
+  max-width: 1100px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.title {
+  margin: 0;
+  font-size: 2.0rem;
+  font-weight: 700;
+  color: #072038;
+  text-shadow: 1px 1px 6px rgba(0,0,0,0.12);
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+/* Reload Button */
+.reload-btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  cursor: pointer;
+  color: #fff;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.18);
+}
+.reload-btn:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 10px 22px rgba(0,0,0,0.22); }
+
+/* Layout */
+main {
+  width: 100%;
+  max-width: 1100px;
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 28px;
+  margin-top: 22px;
+}
+
+/* User Container */
+.user-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 18px;
+  padding: 8px;
+}
+
+/* User Card */
+.user-card {
+  background: rgba(255, 255, 255, 0.20);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+  text-align: left;
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+  opacity: 0;
+  transform: translateY(18px) scale(0.98);
+  animation: fadeInUp 0.7s forwards;
+}
+.user-card:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 16px 36px rgba(0,0,0,0.18); }
+
+.user-card h3 { margin: 0 0 6px; color: #0b5ed7; font-size: 1.05rem;}
+.user-card p { margin: 6px 0; color: #073047; font-size: 0.95rem; opacity: 0.95; }
+.user-card .meta { font-size: 0.86rem; color: rgba(7,48,71,0.7); }
+
+/* Contact Button */
+.contact-btn {
+  margin-top: 12px;
+  padding: 8px 12px;
+  font-size: 14px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  color: #fff;
+  background: linear-gradient(135deg, #10b981, #059669);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.contact-btn:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 10px 22px rgba(0,0,0,0.18); }
+
+/* To-Do Container */
+.todo-container {
+  width: 100%;
+  padding: 18px;
+  background: rgba(255,255,255,0.14);
+  backdrop-filter: blur(10px);
+  border-radius: 14px;
+  box-shadow: 0 10px 26px rgba(0,0,0,0.12);
+  animation: fadeIn 0.9s ease-in-out;
+}
+.todo-container h2 { margin: 0 0 10px; font-size: 1.15rem; color: #032a3a; }
+#taskInput {
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 10px;
+  outline: none;
+  margin-bottom: 10px;
+  font-size: 14px;
+  transition: box-shadow .22s ease, transform .22s ease;
+}
+#taskInput:focus { box-shadow: 0 8px 20px rgba(106,17,203,0.18); transform: translateY(-2px); }
+
+#addTaskBtn {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg,#6a11cb,#2575fc);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+}
+#addTaskBtn:hover { transform: translateY(-3px); }
+
+/* Task list */
+#taskList { list-style: none; padding: 0; margin: 10px 0 0 0; max-height: 50vh; overflow:auto; }
+.task {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: rgba(255,255,255,0.20);
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 10px;
+}
+.task span { word-break: break-word; }
+.task.completed span { text-decoration: line-through; color: #9aa6b2; }
+
+/* small action buttons */
+.task .actions button {
+  margin-left: 6px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: none;
+  background: rgba(7,48,71,0.08);
+  cursor: pointer;
+}
+
+/* Animations */
+@keyframes fadeIn { from { opacity: 0; transform: scale(0.98);} to { opacity:1; transform: scale(1);} }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(18px) scale(.98);} to { opacity:1; transform: translateY(0) scale(1);} }
+
+/* Modal */
+.modal-overlay { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(2,6,23,0.45); z-index: 1200; }
+.modal-overlay.open { display:flex; }
+
+.modal {
+  background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(250,250,250,0.95));
+  padding: 20px;
+  border-radius: 12px;
+  width: min(520px, 92%);
+  box-shadow: 0 18px 60px rgba(2,6,23,0.45);
+  transform: translateY(-10px) scale(.98);
+  animation: modalIn .28s ease forwards;
+}
+@keyframes modalIn { to { transform: translateY(0) scale(1); } }
+
+.modal-close {
+  position: absolute;
+  right: 18px;
+  top: 12px;
+  background: transparent;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* Responsive */
+@media (max-width: 880px) {
+  main { grid-template-columns: 1fr; padding-bottom: 40px; }
+  header { flex-direction: column; align-items: flex-start; gap: 8px; }
+}

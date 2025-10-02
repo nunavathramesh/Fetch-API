@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>User Directory + To-Do (Animated)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- User Section -->
+  <header>
+    <h1 class="title">👥 User Directory</h1>
+    <button id="reloadBtn" class="reload-btn" aria-label="Reload users">🔄 Reload Users</button>
+  </header>
+
+  <main>
+    <section id="usersWrap">
+      <div id="userContainer" class="user-container" aria-live="polite"></div>
+    </section>
+
+    <!-- To-Do Section -->
+    <aside class="todo-container" aria-labelledby="todoTitle">
+      <h2 id="todoTitle">✅ My To-Do List</h2>
+      <input type="text" id="taskInput" placeholder="Enter a new task..." />
+      <div style="text-align:right;">
+        <button id="addTaskBtn">Add Task</button>
+      </div>
+      <ul id="taskList"></ul>
+    </aside>
+  </main>
+
+  <!-- Modal (hidden by default) -->
+  <div id="modalOverlay" class="modal-overlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button id="modalClose" class="modal-close" aria-label="Close">&times;</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
